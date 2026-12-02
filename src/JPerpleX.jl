@@ -740,7 +740,8 @@ function werami_to_petrosys(wdf, xvar, yvar;phasefunc = [])
     
     subwdfs = groupby(wdf,[xvar,yvar])
 
-    newdf = DataFrame(T = Float64[],P = Float64[],system = PetroSystem[])
+    newdf = DataFrame(x = Float64[], y = Float64[],system = PetroSystem[])
+    rename!(newdf, :x => Symbol(xvar), :y => Symbol(yvar))
     for sdf in subwdfs
         x, y, sys = subdf_to_petrosys(sdf, components, xvar,yvar,phasefunc=phasefunc)
         push!(newdf,[x y sys])

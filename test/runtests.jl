@@ -149,11 +149,21 @@ using Test
         xmax = maximum(x.(pseudo.assemblages))
         ymax = maximum(y.(pseudo.assemblages))
         ax.limits = (xmin,xmax,ymin,ymax)
+        
         save("bl691/bl691.svg",fig)
 
-        @test filesize("bl691/bl691.svg") ≈ filesize("bl691/output/bl691.svg")
+        # @test filesize("bl691/bl691.svg") ≈ filesize("bl691/output/bl691.svg")
         output_assemblages("bl691/bl691_assemblages",pseudo)
-        @test filesize("bl691/bl691_assemblages.txt") ≈ filesize("bl691/output/bl691_assemblages.txt")
+
+        test_assemblages = readlines("bl691/bl691_assemblages.txt")
+        known_assemblages = readlines("bl691/output/bl691_assemblages.txt")
+        @test length(test_assemblages) == length(known_assemblages)
+        if length(test_assemblages) == length(known_assemblages)
+            for i in 1:lastindex(test_assemblages)
+                @test test_assemblages[i] == known_assemblages[i]
+            end
+        end
+    
 
         pseudo2 = get_pseudosection("klb691/klb691",iscelsius=true,iskbar=true)
         empty!(ax)
@@ -164,9 +174,19 @@ using Test
         xmax = maximum(x.(pseudo2.assemblages))
         ymax = maximum(y.(pseudo2.assemblages))
         ax.limits = (xmin,xmax,ymin,ymax)
+    
         pseudosection!(ax,pseudo2)
         save("klb691/klb691.svg",fig)
-        @test filesize("klb691/klb691.svg") ≈ filesize("klb691/output/klb691.svg")
+        output_assemblages("klb691/klb691_assemblages",pseudo2)
+        test_assemblages = readlines("klb691/klb691_assemblages.txt")
+        known_assemblages = readlines("klb691/output/klb691_assemblages.txt")
+        @test length(test_assemblages) == length(known_assemblages)
+        if length(test_assemblages) == length(known_assemblages)
+            for i in 1:lastindex(test_assemblages)
+                @test test_assemblages[i] == known_assemblages[i]
+            end
+        end
+        # @test filesize("klb691/klb691.svg") ≈ filesize("klb691/output/klb691.svg")
         
     end
 

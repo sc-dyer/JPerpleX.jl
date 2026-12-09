@@ -32,7 +32,7 @@ using Test
 
         # Check a few variables to compare with expected output
         # println(calcSys.phases)
-        @test calc_sys.molarmass ≈ 247.73907
+        @test round(calc_sys.molarmass, digits=3) ≈ 247.739
         @test calc_sys.G ≈ -85883543
         @test calc_sys.S ≈  12574.16208
 

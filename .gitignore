@@ -6,3 +6,4 @@
 /docs/build
 /docs/build/
 *.so
+/src/perplexwrap.so
